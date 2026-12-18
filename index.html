@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PublicSuggestions.org</title>
+<meta name="claude:search" content="A civic platform for Nepal where verified citizens post ideas and feedback for ministries, MPs, mayors and ward chairs, and upvote and share each other's ideas. It has a five-second patriotic loader, a video hero over the Kathmandu Valley, trending and most-upvoted feeds, real examples of public pressure changing decisions, donations, advertising and volunteer moderator sign-ups. Crimson, flag blue and marigold design, like a petition site or public idea box.">
+<meta name="description" content="Tell Nepal's government what to fix. Post ideas under your real name, upvote what matters, and see which ministries citizens are calling on.">
+<meta name="theme-color" content="#003893">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<style>
+@font-face{font-family:Anek;font-weight:600;font-display:swap;src:url(fonts/anek-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Anek;font-weight:600;font-display:swap;src:url(fonts/anek-devanagari-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2212}
+@font-face{font-family:Anek;font-weight:800;font-display:swap;src:url(fonts/anek-devanagari-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Anek;font-weight:800;font-display:swap;src:url(fonts/anek-devanagari-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2212}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Hind;font-weight:400;font-display:swap;src:url(fonts/hind-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2212}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Hind;font-weight:600;font-display:swap;src:url(fonts/hind-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2212}
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1230);--ink:light-dark(#0f1733,#edf0fa);--mute:light-dark(#525d78,#aab3cd);--panel:light-dark(#f2f4f9,#111b40);--line:light-dark(#dde2ed,#26315c);--red:#dc143c;--redt:light-dark(#c4102f,#ff6b84);--blue:#003893;--bluet:light-dark(#003893,#a8bfff);--gold:#f5a300;--deep:#0a1230;--d:Anek,'Hind',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0}
+a{color:var(--bluet)}
+img,video{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 18px;font-weight:600}
+.b-red{background:var(--red);border-color:var(--red);color:#fff}
+.b-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.b-gold{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.b-ghost{background:transparent;border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.lead{font-size:19px;color:var(--mute);max-width:40em}
+.sm{font-size:14px;color:var(--mute)}
+section{padding:clamp(60px,8vw,108px) 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<style>
+#ld{position:fixed;inset:0;z-index:100;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;animation:ldOut .5s 5s forwards}
+#ld.out{animation:ldOut .45s forwards}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+#ld .flag{width:118px;height:150px;margin:0 auto 22px}
+#ld .flag path{fill:transparent;stroke:#fff;stroke-width:3;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .1s ease-out forwards,fillr .6s 1.3s forwards}
+#ld .flag .bd{stroke:none;fill:transparent;animation:fillb .5s 1.2s forwards}
+#ld .flag circle{opacity:0;transform-origin:center;transform-box:fill-box;transform:scale(.3);animation:pop .5s cubic-bezier(.3,1.6,.6,1) forwards}
+#ld .flag .moon{animation-delay:1.7s}#ld .flag .sun{animation-delay:1.95s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillr{to{fill:#dc143c}}@keyframes fillb{to{fill:#003893}}@keyframes pop{to{opacity:1;transform:scale(1)}}
+#ld .lines{position:relative;height:118px;width:min(92vw,720px)}
+#ld .ln{position:absolute;inset:0;opacity:0;display:grid;align-content:center;gap:6px}
+#ld .ln b{font-family:var(--d);font-weight:800;font-size:clamp(30px,6vw,54px);line-height:1.25}
+#ld .ln span{font-size:16px;opacity:.75}
+#ld .l1{animation:ln 2.3s .3s both}#ld .l2{animation:ln 1.3s 2.6s both}#ld .l3{animation:ln 1.3s 3.9s both}
+@keyframes ln{0%{opacity:0;transform:translateY(14px)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+#ld .ic{display:flex;justify-content:center;gap:22px;margin:18px 0 26px}
+#ld .ic svg{width:34px;height:34px;opacity:0;animation:icon .5s cubic-bezier(.3,1.6,.6,1) forwards}
+#ld .ic svg:nth-child(1){animation-delay:.9s}#ld .ic svg:nth-child(2){animation-delay:1.5s}#ld .ic svg:nth-child(3){animation-delay:2.1s}#ld .ic svg:nth-child(4){animation-delay:2.7s}
+@keyframes icon{0%{opacity:0;transform:translateY(12px) scale(.6)}100%{opacity:1;transform:none}}
+#ld .bar{width:min(320px,70vw);height:4px;background:#ffffff26;border-radius:2px;margin:0 auto;overflow:hidden}
+#ld .bar i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:prog 5s linear forwards}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#ld .skip{margin-top:20px;background:transparent;border-color:#ffffff55;color:#fff;font-size:14px;min-height:40px}
+#ld .brand{margin-top:14px;font-size:14px;opacity:.6}
+@media (prefers-reduced-motion:reduce){#ld{animation:ldOut .3s 1.4s forwards!important}#ld .flag path{stroke-dashoffset:0;fill:#dc143c}#ld .flag .bd{fill:#003893}#ld .flag circle,#ld .ic svg{opacity:1;transform:none}#ld .l1{opacity:1}#ld .l2,#ld .l3{display:none}}
+</style>
+<div id="ld" role="status" aria-label="Loading PublicSuggestions.org">
+  <div>
+    <svg class="flag" viewBox="0 0 118 150" aria-hidden="true">
+      <path class="bd" d="M8 6 L110 72 H44 L110 144 H8 Z" />
+      <path d="M14 14 L98 68 H32 L98 138 H14 Z"/>
+      <circle class="moon" cx="34" cy="50" r="8" fill="#fff"/>
+      <circle class="sun" cx="34" cy="106" r="11" fill="#fff"/>
+    </svg>
+    <div class="lines">
+      <div class="ln l1"><b lang="ne">हामी रहौंला कहाँ, नेपाल नरहे।</b><span>Where would we be, if Nepal were not?</span></div>
+      <div class="ln l2"><b lang="ne">हरेक सुझावको महत्त्व छ।</b><span>Every suggestion matters.</span></div>
+      <div class="ln l3"><b lang="ne">हरेक प्रतिक्रियाको महत्त्व छ।</b><span>Every feedback matters.</span></div>
+    </div>
+    <div class="ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5a300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l7 8h-4v8H9v-8H5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ff6b84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg>
+    </div>
+    <div class="bar"><i></i></div>
+    <button class="skip" id="skip">Skip intro</button>
+    <div class="brand">PublicSuggestions.org</div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.logo svg{width:26px;height:33px;flex:none}
+.logo b{font-family:var(--d);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.logo b em{font-style:normal;color:var(--redt)}
+nav.mn{display:flex;gap:2px}
+nav.mn a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 11px;border-radius:8px}
+nav.mn a:hover{background:var(--panel)}
+#role{width:auto;min-height:40px;font-size:14px;padding:4px 8px}
+#who{display:flex;gap:8px;align-items:center}
+#who button{white-space:nowrap}
+#who .me{font-weight:600;font-size:15px;max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menuBtn{display:none;padding:0 12px}
+@media(max-width:1080px){#menuBtn{display:block}nav.mn{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line)}nav.mn.open{display:flex}nav.mn a{padding:12px}}
+@media(max-width:560px){#role{display:none}.logo b{font-size:16px}#who button{padding:0 12px}#who .me{display:none}.hd{gap:8px}}
+</style>
+<header>
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="PublicSuggestions.org home">
+      <svg viewBox="0 0 118 150" aria-hidden="true"><path d="M8 6 L110 72 H44 L110 144 H8 Z" fill="#003893"/><path d="M18 18 L90 66 H30 L90 134 H18 Z" fill="#dc143c"/><circle cx="36" cy="50" r="8" fill="#fff"/><circle cx="36" cy="104" r="11" fill="#fff"/></svg>
+      <b>Public<em>Suggestions</em>.org</b>
+    </a>
+    <nav class="mn" id="nav" aria-label="Main">
+      <a href="#ideas">Ideas</a><a href="#why">Why it matters</a><a href="#proof">Proof it works</a><a href="#volunteer">Volunteer</a><a href="#donate">Donate</a><a href="#advertise">Advertise</a>
+    </nav>
+    <select id="role" aria-label="Demo role"><option value="citizen">Citizen view</option><option value="moderator">Moderator view</option><option value="official">Official view</option></select>
+    <div id="who"></div>
+    <button id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <!-- marquee -->
+  <style>
+  .mq{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;font-size:15px}
+  .mq .tr{display:inline-flex;gap:44px;padding:9px 0;animation:mq 60s linear infinite;will-change:transform}
+  .mq:hover .tr{animation-play-state:paused}
+  .mq a{color:#fff;text-decoration:none}.mq a b{color:var(--gold);margin-inline-end:6px}
+  .mq .sl{font-family:var(--d);font-weight:600;color:#ffd16b}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  </style>
+  <div class="mq" aria-label="Trending ideas"><div class="tr" id="mq"><span class="sl" lang="ne">हरेक सुझावको महत्त्व छ</span><span>Every suggestion matters</span><span class="sl" lang="ne">हरेक प्रतिक्रियाको महत्त्व छ</span><span>Every feedback matters</span><span class="sl" lang="ne">हरेक सुझावको महत्त्व छ</span><span>Every suggestion matters</span><span class="sl" lang="ne">हरेक प्रतिक्रियाको महत्त्व छ</span><span>Every feedback matters</span></div></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;color:#fff;padding:0;min-height:min(86vh,780px);display:grid;align-items:end;background:#0a1230 url(assets/hero-poster.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0a1230f2 0%,#0a1230c0 42%,#0a123033 100%),linear-gradient(0deg,#0a1230cc 0%,transparent 45%)}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(48px,8vw,96px) 40px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:1.14;letter-spacing:-.01em}
+.hero .en{font-family:var(--d);font-weight:600;font-size:clamp(22px,2.6vw,32px);color:#ffd16b;margin:14px 0 16px;line-height:1.15}
+.hero p.lead{color:#e8ecf7;max-width:33em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .cta button{font-size:17px;min-height:52px;padding:0 24px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff33}
+.stats b{display:block;font-family:var(--d);font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1}
+.stats span{font-size:14px;opacity:.8}
+.stats small{flex-basis:100%;font-size:13px;opacity:.65}
+.top{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 30px 60px #0008;border-top:5px solid var(--red)}
+.top .k{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.top h3{font-size:25px;margin:10px 0 8px}
+.top p{color:var(--mute);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.top .row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.meter{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:4px}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+</style>
+<section class="hero" id="top">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="w">
+    <div>
+      <h1 lang="ne">हरेक सुझावले देश बनाउँछ।</h1>
+      <div class="en">Every suggestion builds the country.</div>
+      <p class="lead">Post an idea for any ministry, MP, mayor or ward chair under your real name. Fellow citizens upvote it. Every office sees, ranked and in one place, what Nepal is asking for.</p>
+      <div class="cta"><button class="b-red" data-post>Share an idea</button><button class="b-ghost" data-go="ideas">Read trending ideas</button></div>
+      <div class="stats" aria-live="polite">
+        <div><b id="stV">0</b><span>visitors</span></div>
+        <div><b id="stI">0</b><span>ideas</span></div>
+        <div><b id="stU">0</b><span>upvotes</span></div>
+        <div><b id="stA">0</b><span>acted on by offices</span></div>
+        <small>Demo figures. Live counts start when the site launches.</small>
+      </div>
+    </div>
+    <aside class="top" id="topCard" aria-label="Top idea right now"></aside>
+  </div>
+</section>
+
+<!-- ============ IDEAS ============ -->
+<style>
+.ih{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.ih p{margin-top:10px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;border-radius:0;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:0 14px;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs .n{font-size:13px;background:var(--panel);border-radius:10px;padding:1px 7px;margin-inline-start:6px}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;margin-bottom:6px}
+.flt input,.flt select{font-size:15px}
+#cnt{margin:10px 0 0}
+#feed{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:130px}
+.it.hl{animation:hl 2.4s}
+@keyframes hl{0%,40%{background:light-dark(#fff4d6,#3a2e00)}100%{background:transparent}}
+.up{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:10px 0;border:2px solid var(--line);border-radius:12px;background:var(--bg);transition:transform .15s}
+.up svg{width:22px;height:22px}
+.up b{font-family:var(--d);font-size:22px;line-height:1}
+.up:hover{border-color:var(--gold)}
+.up[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.up.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.14)}}
+.up:disabled{opacity:.55;cursor:not-allowed}
+.vt small{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.3}
+.tg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.tg .to{color:var(--bluet);font-weight:600}
+.st{font-weight:600}
+.st-s{color:var(--bluet)}.st-r{color:light-dark(#9a5b00,#ffc24d)}.st-a{color:light-dark(#08793c,#5fd893)}
+.fc{font-weight:600;color:light-dark(#08793c,#5fd893)}.fc.nc{color:var(--redt)}
+.it h3{font-size:clamp(22px,2.3vw,27px);margin-bottom:8px}
+.it h3 a{color:inherit;text-decoration:none}
+.it .tx{color:var(--ink);max-width:62ch}
+.ev{margin-top:10px;font-size:15px;padding:10px 14px;background:light-dark(#e9f7ef,#0d2e1d);border-radius:8px}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font-size:14.5px;color:var(--mute)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;font-size:14px;flex:none}
+.pn{display:flex;align-items:center;gap:10px}
+.pn strong{color:var(--ink);display:block;line-height:1.2}
+.ok{color:light-dark(#08793c,#5fd893);font-weight:600}
+.soc{display:flex;gap:10px}
+.ac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ac button,.ac select,.ac input{min-height:38px;font-size:14px;padding:0 12px;width:auto}
+.ac time{font-size:14px;color:var(--mute);margin-inline-start:auto}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.side{display:grid;gap:34px;position:sticky;top:132px}
+.side h3{font-size:22px;margin-bottom:4px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14.5px;margin-top:11px}
+.br i{grid-column:1/-1;height:9px;background:var(--panel);border-radius:5px;overflow:hidden}
+.br i s{display:block;height:100%;border-radius:5px;background:var(--blue)}
+.br:first-of-type i s{background:var(--red)}
+.br b{font-weight:600}
+.ad{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ad img{width:100%;height:120px;object-fit:cover}
+.ad div{padding:14px 16px}
+.ad .sp{font-size:12px;color:var(--mute)}
+.ad strong{display:block;font-family:var(--d);font-size:20px;margin:2px 0 4px}
+.mod{background:var(--panel);border-radius:12px;padding:18px}
+@media(max-width:980px){.lay{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:520px){.it{grid-template-columns:56px minmax(0,1fr);gap:14px}.up{width:56px}.ac time{margin-inline-start:0;width:100%}}
+</style>
+<section id="ideas">
+  <div class="w">
+    <div class="ih">
+      <div><h2>What Nepal is asking for</h2><p class="lead">Read before you post: someone may already have your idea. Upvote it instead and it rises faster.</p></div>
+      <button class="b-red" data-post>Share an idea</button>
+    </div>
+    <div class="lay">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Sort ideas">
+          <button role="tab" data-tab="trending" aria-selected="true">Trending</button>
+          <button role="tab" data-tab="top" aria-selected="false">Most upvoted</button>
+          <button role="tab" data-tab="new" aria-selected="false">Newest</button>
+          <button role="tab" data-tab="acted" aria-selected="false">Acted on<span class="n" id="nActed">0</span></button>
+        </div>
+        <div class="flt">
+          <input id="fQ" type="search" placeholder="Search ideas or names" aria-label="Search ideas">
+          <select id="fMin" aria-label="Ministry or office"></select>
+          <select id="fTo" aria-label="Addressed to"></select>
+          <select id="fProv" aria-label="Province"></select>
+          <select id="fCat" aria-label="Category"></select>
+        </div>
+        <p class="sm" id="cnt"></p>
+        <ol id="feed" aria-live="polite"></ol>
+      </div>
+      <aside class="side" aria-label="Summary for officials">
+        <div><h3>Upvotes by ministry</h3><p class="sm">Where citizens want action most</p><div id="byMin"></div></div>
+        <div><h3>Who is being asked</h3><p class="sm">Ideas by the office they're addressed to</p><div id="byTo"></div></div>
+        <div class="ad">
+          <img src="assets/fields.webp" alt="Golden rice fields below the Annapurna range" loading="lazy">
+          <div><span class="sp">Sponsored slot</span><strong>Your brand, in front of engaged citizens</strong><p class="sm">Ads here fund verification and servers. They never change how ideas rank.</p><button class="b-blue" style="margin-top:12px" data-go="advertise">Advertise with us</button></div>
+        </div>
+        <div class="mod"><h3>Help keep it honest</h3><p class="sm" style="margin:6px 0 12px">Become a volunteer moderator or fact-checker for your district.</p><button data-vol="Moderator">Apply to moderate</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<style>
+.why{position:relative;color:#fff;background:#0a1230 url(assets/city-poster.jpg) center/cover;overflow:hidden}
+.why video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.why::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1230e0,#0a1230f2);z-index:1}
+.why .w{position:relative;z-index:2}
+.why h2{font-size:clamp(38px,6vw,76px);max-width:14ch;line-height:1.14}
+.why .en{font-family:var(--d);font-weight:600;font-size:clamp(20px,2.4vw,28px);color:#ffd16b;margin:14px 0 48px}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.wg article img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:18px}
+.wg h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.wg p{color:#dfe4f2;font-size:16.5px}
+.wg .np{font-family:var(--d);font-weight:600;color:#ffd16b;margin-bottom:6px;font-size:18px}
+@media(max-width:860px){.wg{grid-template-columns:minmax(0,1fr)}.wg article img{aspect-ratio:16/7}}
+</style>
+<section class="why" id="why">
+  <video id="cityVid" autoplay muted loop playsinline preload="metadata" poster="assets/city-poster.jpg" aria-hidden="true"><source src="assets/city.mp4" type="video/mp4"></video>
+  <div class="w">
+    <h2 lang="ne">सरकारलाई सम्झाउनु हाम्रो कर्तव्य हो।</h2>
+    <div class="en">Reminding the government is our duty, and our way of helping it.</div>
+    <div class="wg">
+      <article><img src="assets/terraces.webp" alt="Terraced fields and a road in the hills" loading="lazy"><div class="np" lang="ne">तपाईंको सुझाव किन महत्त्वपूर्ण छ</div><h3>You see what offices can't</h3><p>You live with the broken road, the long queue and the clinic with no medicine every day. Officials in Singha Durbar don't. One clear idea from the person who faces the problem is worth more than a stack of reports.</p></article>
+      <article><img src="assets/airstrip.webp" alt="A small plane on a mountain airstrip" loading="lazy"><div class="np" lang="ne">सरकारलाई किन प्रतिक्रिया चाहिन्छ</div><h3>Feedback turns guesses into evidence</h3><p>Budgets are set once a year. Without a clear signal from citizens, priorities are guessed. A ranked list of what people want, by ministry and by district, gives every office something solid to act on, and to answer for.</p></article>
+      <article><img src="assets/village.webp" alt="A Himalayan village at sunrise" loading="lazy"><div class="np" lang="ne">नागरिकको कर्तव्य</div><h3>Democracy doesn't end at the ballot</h3><p>Voting, paying tax and speaking up are one job. Reminding the government, politely and under your own name, is how a citizen helps it work. Silence helps no one, least of all the officials who want to do well.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<style>
+.how h2{margin-bottom:12px}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:64px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:52px;display:grid;place-items:center;padding-inline-end:8px;font-family:var(--d);font-weight:800;font-size:22px;color:#fff;background:var(--red);clip-path:polygon(0 0,100% 50%,62% 50%,100% 100%,0 100%)}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="how">
+  <div class="w">
+    <h2>From your phone to their desk</h2>
+    <p class="lead">Four steps. No forms to print, no office to visit.</p>
+    <ol class="steps">
+      <li><h3>Verify your phone</h3><p>A one-time code proves you're a real person with a Nepali number. One person, one account.</p></li>
+      <li><h3>Share your idea</h3><p>Name the problem, your fix, and who should act: a ministry, your MP, mayor or ward chair.</p></li>
+      <li><h3>Citizens upvote</h3><p>Each verified citizen gets one upvote per idea. Shares bring more eyes; the best ideas rise.</p></li>
+      <li><h3>Offices respond</h3><p>Verified officials mark ideas Seen, Under review or Acted on. Moderators add the news link as proof.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<style>
+.proof{background:var(--panel)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:40px}
+.pg article{background:var(--bg);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pg .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pg .yr{font-family:var(--d);font-weight:800;color:var(--redt);font-size:18px}
+.pg h3{font-size:24px}
+.pg p{font-size:16px;color:var(--mute)}
+.pg a{margin-top:auto;font-weight:600;font-size:15px}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="proof" id="proof">
+  <div class="w">
+    <h2>Public voice has changed decisions before</h2>
+    <p class="lead">These are real cases, reported in Nepali news. When ideas on this site are acted on, they move to the Acted on tab with a news link.</p>
+    <div class="pg">
+      <article><img src="assets/boudha.webp" alt="The eyes of Boudhanath Stupa with prayer flags" loading="lazy"><div class="bd"><span class="yr">2026</span><h3>Hello Sarkar answers complaints at 1111</h3><p>The government's grievance line is busier than ever. Kantipur reported that in the current government's first four months, 59,731 complaints were registered and 25,443 were resolved. Speaking up gets results.</p><a href="https://ekantipur.com/video/2026/08/05/en/call-1111-complain-directly-to-the-government-24-37.html" target="_blank" rel="noopener">Read the Kantipur report</a></div></article>
+      <article><img src="assets/heritage.webp" alt="A traditional brick and wood building in the Kathmandu Valley" loading="lazy"><div class="bd"><span class="yr">2019</span><h3>The Guthi Bill was withdrawn</h3><p>After weeks of mass protest by the Newar community in the Kathmandu Valley, the government withdrew the Guthi Bill from the National Assembly. Citizens defending their heritage made the government step back.</p><a href="https://kathmandupost.com/valley/2019/06/18/government-says-it-will-withdraw-the-guthi-bill" target="_blank" rel="noopener">Read the Kathmandu Post report</a></div></article>
+      <article><img src="assets/hills.webp" alt="Terraced hillsides in rural Nepal" loading="lazy"><div class="bd"><span class="yr">2018</span><h3>A law for fairer medical education</h3><p>Years of public campaigning led by Dr Govinda KC pushed reform of medical colleges onto the agenda. The National Medical Education Act, 2018 was one of the main results. Campaigners say parts of it are still not implemented, so the work goes on.</p><a href="https://english.onlinekhabar.com/dr-govinda-kc-fight-supporters-silent.html" target="_blank" rel="noopener">Read the Onlinekhabar report</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOLUNTEER ============ -->
+<style>
+.vol .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.vol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.roles{display:grid;gap:0;margin-top:28px}
+.roles div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.roles h3{font-size:22px}
+.roles p{grid-column:1;color:var(--mute);font-size:15.5px}
+.roles button{grid-row:1/3;grid-column:2}
+@media(max-width:860px){.vol .w{grid-template-columns:minmax(0,1fr)}.vol img{aspect-ratio:16/8}}
+</style>
+<section class="vol" id="volunteer">
+  <div class="w">
+    <img src="assets/machapuchare.webp" alt="Machapuchare peak rising above clouds at dusk" loading="lazy">
+    <div>
+      <h2>Keep it honest. Volunteer.</h2>
+      <p class="lead" style="margin-top:12px">A platform this public only works if it stays fair and true. Give a few hours a week to your district.</p>
+      <div class="roles">
+        <div><h3>Moderator</h3><p>Review reported ideas, remove abuse and duplicates, keep debate civil.</p><button data-vol="Moderator">Apply</button></div>
+        <div><h3>Fact-checker</h3><p>Check claims in popular ideas and mark them Fact-checked or Needs context.</p><button data-vol="Fact-checker">Apply</button></div>
+        <div><h3>News tracker</h3><p>When an office acts on an idea, find the news report and attach the link.</p><button data-vol="News tracker">Apply</button></div>
+        <div><h3>Ward ambassador</h3><p>Help neighbours without smartphones post their ideas, in Nepali or their mother tongue.</p><button data-vol="Ward ambassador">Apply</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DONATE ============ -->
+<style>
+.don{background:var(--red);color:#fff}
+.don .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.don h2{font-size:clamp(36px,5vw,62px)}
+.don .np{font-family:var(--d);font-weight:600;font-size:22px;color:#ffe3a3;margin:10px 0 18px}
+.don p{color:#ffe9ed}
+.use{margin-top:28px}
+.use .br{color:#fff}.use .br i{background:#ffffff33}.use .br i s,.use .br:first-of-type i s{background:#fff}
+.dbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,30px);display:grid;gap:16px;align-content:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:10px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips button{padding:0 6px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.pay label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;cursor:pointer;min-height:44px}
+.pay input{width:auto;min-height:0}
+.pay label:has(input:checked){border-color:var(--blue);background:light-dark(#eef3ff,#14224f)}
+.dbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dbox label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
+.dbox .perk{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.don .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.dbox .row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="don" id="donate">
+  <div class="w">
+    <div>
+      <h2>Keep this platform alive</h2>
+      <div class="np" lang="ne">देशको आवाज जोगाउन सहयोग गर्नुहोस्।</div>
+      <p>PublicSuggestions.org belongs to no party and takes no government money, so it can stay independent. It runs on donations from citizens and companies who believe Nepal is better when people are heard.</p>
+      <div class="use"><h3 style="font-size:22px">Where your money goes</h3><p class="sm" style="color:#ffd4dc">Planned budget split</p><div id="useBars"></div></div>
+    </div>
+    <form class="dbox" id="fDon" novalidate>
+      <div class="seg" role="group" aria-label="Donor type"><button type="button" data-dt="personal" aria-pressed="true">Personal</button><button type="button" data-dt="company" aria-pressed="false">Company</button></div>
+      <div class="seg" role="group" aria-label="Frequency"><button type="button" data-fq="once" aria-pressed="true">One time</button><button type="button" data-fq="monthly" aria-pressed="false">Monthly</button></div>
+      <div class="chips" id="chips"></div>
+      <label class="f">Other amount (NPR)<input id="dAmt" inputmode="numeric" placeholder="Any amount"></label>
+      <div class="row2"><label class="f">Your name<input id="dName" autocomplete="name"></label><label class="f" id="dCoWrap" style="display:none">Company name<input id="dCo" autocomplete="organization"></label><label class="f">Email for receipt<input id="dEmail" type="email" autocomplete="email"></label></div>
+      <div class="pay" role="radiogroup" aria-label="Payment method">
+        <label><input type="radio" name="pm" value="eSewa" checked>eSewa</label><label><input type="radio" name="pm" value="Khalti">Khalti</label><label><input type="radio" name="pm" value="Fonepay QR">Fonepay QR</label><label><input type="radio" name="pm" value="Bank transfer">Bank transfer</label><label><input type="radio" name="pm" value="Card">Card</label>
+      </div>
+      <button class="b-red" id="donBtn" style="min-height:54px;font-size:18px">Donate</button>
+      <p class="perk" id="perk">Supporters skip the 10-second partner ad before posting.</p>
+      <p class="err" id="donErr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ADVERTISE ============ -->
+<style>
+.adv .w>div:first-child{max-width:760px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:40px}
+.pk article{border-top:4px solid var(--blue);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.pk article:nth-child(2){border-color:var(--gold)}.pk article:nth-child(3){border-color:var(--red)}
+.pk h3{font-size:24px}
+.pk .pr{font-family:var(--d);font-weight:800;font-size:28px}
+.pk .pr small{font-size:15px;font-weight:600;color:var(--mute)}
+.pk p{color:var(--mute);font-size:16px}
+.aud{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:16px}
+.aud b{color:var(--bluet)}
+.rules{margin-top:34px;padding:18px 22px;background:var(--panel);border-radius:12px;font-size:15.5px}
+@media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="adv" id="advertise">
+  <div class="w">
+    <div>
+      <h2>Advertise to people who care about Nepal</h2>
+      <p class="lead" style="margin-top:12px">Every visitor here is reading about their country, their district and their ward. Reach them by province, district or topic: farming, health, education, jobs, tourism or technology.</p>
+      <div class="aud"><span><b>Verified</b> real people only</span><span><b>Targeted</b> by province and topic</span><span><b>Brand-safe</b> moderated content</span></div>
+    </div>
+    <div class="pk">
+      <article><h3>Feed sponsor</h3><div class="pr">NPR 15,000 <small>per week</small></div><p>Your card in the sidebar and between ideas, marked Sponsored, in the provinces you choose.</p><button data-adv="Feed sponsor" style="margin-top:auto;align-self:start">Enquire</button></article>
+      <article><h3>10-second partner video</h3><div class="pr">NPR 2 <small>per completed view</small></div><p>Shown to citizens just before they post an idea: the most attentive moment on the site.</p><button data-adv="10-second partner video" style="margin-top:auto;align-self:start">Enquire</button></article>
+      <article><h3>Topic partner</h3><div class="pr">NPR 60,000 <small>per month</small></div><p>Sole sponsor of one category, such as Agriculture or Education, including a monthly report of top ideas in it.</p><button data-adv="Topic partner" style="margin-top:auto;align-self:start">Enquire</button></article>
+    </div>
+    <p class="sm" style="margin-top:14px">Sample launch prices.</p>
+    <div class="rules"><strong>Our ad rules.</strong> We never accept ads from political parties, candidates, gambling, alcohol, tobacco or unlicensed lenders. Ads never change how ideas rank, and advertisers never see who voted for what.</div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq .w{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:var(--d);font-size:26px;line-height:1;color:var(--redt)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mute);padding-bottom:16px}
+</style>
+<section class="faq" id="faq">
+  <div class="w">
+    <h2 style="margin-bottom:24px">Questions people ask</h2>
+    <details><summary>Why must I use my real name?</summary><p>Officials take named, reachable citizens seriously, and real names stop fake accounts and abuse. Your name, place, occupation and social links are public.</p></details>
+    <details><summary>Is my phone number public?</summary><p>No. Your phone and email are collected and verified, but only verified government offices and moderators can see them, so an official can contact you about your idea without exposing you to spam.</p></details>
+    <details><summary>Is this run by a political party or the government?</summary><p>No. PublicSuggestions.org is an independent citizen project. It shows no party logos, takes no party ads and treats every elected official the same.</p></details>
+    <details><summary>How do officials join?</summary><p>Officials sign up with their official email ending in .gov.np. A moderator confirms them by hand before they can mark ideas as seen or acted on.</p></details>
+    <details><summary>How is "Trending" decided?</summary><p>Trending weighs upvotes against age, so a new idea with fast support can beat an old idea with more votes. Most upvoted is a plain count. Paid ads never affect either.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Once installed as an app from your browser, the site opens offline and keeps what you've read. Posting and voting send when you're back online.</p></details>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--deep);color:#fff;padding:clamp(56px,8vw,96px) 0 32px}
+footer .big{font-family:var(--d);font-weight:800;font-size:clamp(40px,7.5vw,104px);line-height:1.15;letter-spacing:-.02em}
+footer .big span{display:block;color:#ffd16b;font-size:.32em;font-weight:600;margin-top:16px;letter-spacing:0}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:32px;border-top:1px solid #ffffff26;font-size:15.5px}
+.fg h3{font-size:18px;margin-bottom:10px}
+.fg a{color:#dfe4f2;text-decoration:none;display:block;padding:3px 0}
+.fg a:hover{color:#fff;text-decoration:underline}
+.fg p{color:#c6cde2}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;font-size:14px;color:#9ea8c6}
+#install{display:none;margin-top:12px;background:transparent;color:#fff;border-color:#ffffff66}
+@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+  <div class="w">
+    <div class="big" lang="ne">हामी रहौंला कहाँ, नेपाल नरहे।<span>Every suggestion matters. Every feedback matters.</span></div>
+    <div class="fg">
+      <div><h3>Take part</h3><a href="#ideas">Read ideas</a><a href="#" data-post>Share an idea</a><a href="#volunteer">Volunteer</a></div>
+      <div><h3>Support</h3><a href="#donate">Donate</a><a href="#advertise">Advertise</a><a href="#faq">Questions</a></div>
+      <div><h3>Contact</h3><p>hello@publicsuggestions.org</p><p>Kathmandu, Nepal</p></div>
+      <div><h3>Use it anywhere</h3><p>Install the site as an app to read offline.</p><button id="install">Install app</button></div>
+    </div>
+    <div class="fb"><span>© 2026 PublicSuggestions.org. Independent and non-partisan.</span><span>Photos and video from Pexels contributors.</span></div>
+  </div>
+</footer>
+
+<!-- ============ DIALOGS & TOASTS ============ -->
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px #0009}
+dialog[open]{animation:dIn .22s ease-out}
+@keyframes dIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog::backdrop{background:#0a1230b8;backdrop-filter:blur(3px)}
+dialog form,.dl{padding:clamp(20px,4vw,28px);display:grid;gap:14px}
+dialog h2{font-size:28px}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}
+dialog label small{font-weight:400;color:var(--mute)}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:var(--redt);font-size:15px;min-height:1em}
+.demo{background:light-dark(#fff4d6,#3a2e00);border-radius:8px;padding:10px 14px;font-size:15px}
+fieldset{border:1.5px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;margin:0}
+legend{font-weight:600;font-size:15px;padding:0 4px}
+.wl{width:min(620px,94vw)}
+.wl .hdr{background:var(--blue) url(assets/fields.webp) center/cover;height:170px;position:relative}
+.wl .hdr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 70%)}
+.wl ol{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.wl li b{font-family:var(--d)}
+.sh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sh a,.sh button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;background:var(--bg);font-size:15.5px}
+.sh .fbk{background:#1877f2;border-color:#1877f2;color:#fff}.sh .wa{background:#25d366;border-color:#25d366;color:#05341a}
+.adg{width:min(720px,96vw)}
+.adg .vw{position:relative;aspect-ratio:16/9;background:#000}
+.adg video{width:100%;height:100%;object-fit:cover}
+.adg .ov{position:absolute;inset:0;display:grid;align-content:end;padding:22px;color:#fff;background:linear-gradient(0deg,#0a1230e6,transparent 60%)}
+.adg .ov b{font-family:var(--d);font-size:clamp(22px,3.4vw,34px);line-height:1.1}
+.adg .tag{position:absolute;top:12px;left:12px;background:#000a;color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}
+.adg .cd{position:absolute;top:10px;right:10px;width:46px;height:46px}
+.adg .cd circle{fill:none;stroke-width:4}
+.adg .cd text{fill:#fff;font:700 16px Hind,sans-serif}
+#toasts{position:fixed;left:16px;bottom:16px;z-index:60;display:grid;gap:10px;width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--deep);color:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 20px 40px #0006;display:grid;gap:8px;font-size:15.5px;animation:tIn .3s ease-out;border-left:5px solid var(--gold)}
+.toast .tb{display:flex;gap:8px;flex-wrap:wrap}
+.toast button{min-height:38px;font-size:14px;background:transparent;color:#fff;border-color:#ffffff55}
+.toast .b-gold{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+@keyframes tIn{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:480px){.r2,.sh{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<dialog id="dWelcome" class="wl" aria-labelledby="wT">
+  <div class="hdr"></div>
+  <div class="dl">
+    <h2 id="wT"><span lang="ne">नमस्ते।</span> Your voice reaches further here.</h2>
+    <p class="sm" style="font-size:16px">Three things you can do in one minute:</p>
+    <ol>
+      <li><b>Read</b> what fellow citizens are asking ministries, MPs and mayors to do.</li>
+      <li><b>Upvote</b> the ideas you agree with. One tap, one verified vote.</li>
+      <li><b>Share an idea</b> of your own, under your real name.</li>
+    </ol>
+    <div class="bt"><button data-close data-post>Share an idea</button><button class="b-red" data-close data-go="ideas">Show trending ideas</button></div>
+  </div>
+</dialog>
+
+<dialog id="dLogin" aria-labelledby="lT"><form id="fLogin" novalidate>
+  <h2 id="lT">Log in with your phone</h2>
+  <p class="sm">One verified number, one account, one vote per idea.</p>
+  <div id="sPhone"><label>Nepali mobile number<small>10 digits starting with 97 or 98</small><input id="phone" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel"></label></div>
+  <div id="sOtp" hidden><p class="demo" id="otpDemo"></p><label>6-digit code<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
+  <p class="err" id="lErr" role="alert"></p>
+  <div class="bt"><button type="button" data-close>Cancel</button><button class="b-blue" id="lGo">Send code</button></div>
+</form></dialog>
+
+<dialog id="dProfile" aria-labelledby="pT"><form id="fProfile" novalidate>
+  <h2 id="pT">Your public identity</h2>
+  <p class="sm">Required before you post. Phone and email are seen only by verified offices and moderators.</p>
+  <label>Full name, as on your citizenship<input id="pName" autocomplete="name"></label>
+  <div class="r2"><label>Occupation<input id="pOcc" placeholder="Teacher, farmer, student"></label><label>Email<small>Private</small><input id="pEmail" type="email" autocomplete="email"></label></div>
+  <div class="r2"><label>Province<select id="pProv"></select></label><label>District<input id="pDist"></label></div>
+  <div class="r2"><label>Municipality or rural municipality<input id="pPal"></label><label>Ward no.<input id="pWard" inputmode="numeric" maxlength="2"></label></div>
+  <fieldset><legend>Social links, at least one</legend>
+    <input id="sFb" placeholder="https://facebook.com/yourname" aria-label="Facebook link">
+    <input id="sX" placeholder="https://x.com/yourname" aria-label="X link">
+    <input id="sLi" placeholder="https://linkedin.com/in/yourname" aria-label="LinkedIn link">
+    <input id="sTt" placeholder="https://tiktok.com/@yourname" aria-label="TikTok link">
+  </fieldset>
+  <p class="err" id="pErr" role="alert"></p>
+  <div class="bt"><button type="button" data-close>Later</button><button class="b-blue">Save identity</button></div>
+</form></dialog>
+
+<dialog id="dAd" class="adg" aria-labelledby="aT">
+  <div class="vw">
+    <video id="adVid" muted playsinline loop preload="none" poster="assets/city-poster.jpg"><source src="assets/city.mp4" type="video/mp4"></video>
+    <span class="tag">Partner message</span>
+    <svg class="cd" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" stroke="#ffffff40"/><circle id="cdRing" cx="23" cy="23" r="19" stroke="#f5a300" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90 23 23)"/><text id="cdNum" x="23" y="28" text-anchor="middle">10</text></svg>
+    <div class="ov"><b id="aT">Your brand could be here, in front of citizens who care.</b><span style="opacity:.85;margin-top:6px">Partner ads keep PublicSuggestions.org free and independent.</span></div>
+  </div>
+  <div class="dl">
+    <p class="sm" id="adMsg">Your idea form opens after this 10-second message. Supporters skip it.</p>
+    <div class="bt"><button type="button" data-close>Cancel</button><button type="button" data-go="donate" data-close>Donate to skip ads</button><button class="b-red" id="adGo" disabled>Wait 10s</button></div>
+  </div>
+</dialog>
+
+<dialog id="dIdea" aria-labelledby="iT"><form id="fIdea" novalidate>
+  <h2 id="iT">Share an idea or feedback</h2>
+  <label>Title<small>One clear sentence: what should change?</small><input id="iTitle" maxlength="120"></label>
+  <label>Details<small>The problem, your suggestion, and where it applies</small><textarea id="iBody" maxlength="2000"></textarea></label>
+  <div class="r2"><label>Ministry or office<select id="iMin"></select></label><label>Addressed to<select id="iTo"></select></label></div>
+  <div class="r2"><label>Category<select id="iCat"></select></label><label>Province<select id="iProv"></select></label></div>
+  <p class="err" id="iErr" role="alert"></p>
+  <div class="bt"><button type="button" data-close>Cancel</button><button class="b-red">Publish under my name</button></div>
+</form></dialog>
+
+<dialog id="dShare" aria-labelledby="shT">
+  <div class="dl">
+    <h2 id="shT">Share this idea</h2>
+    <p id="shMsg" class="sm" style="font-size:16px"></p>
+    <div class="sh" id="shBtns"></div>
+    <div class="bt"><button data-close>Done</button></div>
+  </div>
+</dialog>
+
+<dialog id="dVol" aria-labelledby="vT"><form id="fVol" novalidate>
+  <h2 id="vT">Volunteer with us</h2>
+  <label>Role<select id="vRole"><option>Moderator</option><option>Fact-checker</option><option>News tracker</option><option>Ward ambassador</option></select></label>
+  <div class="r2"><label>Full name<input id="vName" autocomplete="name"></label><label>Mobile number<input id="vPhone" inputmode="numeric" maxlength="10" autocomplete="tel"></label></div>
+  <div class="r2"><label>Email<input id="vEmail" type="email" autocomplete="email"></label><label>District<input id="vDist"></label></div>
+  <label>Why you, in a few lines<small>Languages, experience, hours per week</small><textarea id="vWhy" maxlength="800"></textarea></label>
+  <p class="err" id="vErr" role="alert"></p>
+  <div class="bt"><button type="button" data-close>Cancel</button><button class="b-blue">Send application</button></div>
+</form></dialog>
+
+<dialog id="dAdv" aria-labelledby="avT"><form id="fAdv" novalidate>
+  <h2 id="avT">Advertise with us</h2>
+  <label>Package<select id="aPkg"><option>Feed sponsor</option><option>10-second partner video</option><option>Topic partner</option></select></label>
+  <div class="r2"><label>Company<input id="aCo" autocomplete="organization"></label><label>Your name<input id="aName" autocomplete="name"></label></div>
+  <div class="r2"><label>Work email<input id="aEmail" type="email" autocomplete="email"></label><label>Phone<input id="aPhone" inputmode="tel" autocomplete="tel"></label></div>
+  <label>Who do you want to reach?<textarea id="aMsg" maxlength="800" placeholder="Provinces, topics, budget, dates"></textarea></label>
+  <p class="err" id="aErr" role="alert"></p>
+  <div class="bt"><button type="button" data-close>Cancel</button><button class="b-blue">Send enquiry</button></div>
+</form></dialog>
+
+<dialog id="dDone" aria-labelledby="dnT">
+  <div class="dl"><h2 id="dnT"></h2><p id="dnMsg" style="color:var(--mute)"></p><div class="bt"><button class="b-blue" data-close>Close</button></div></div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const KEY='publicsuggestions_v1';
+const MIN=['Office of the Prime Minister and Council of Ministers','Ministry of Finance','Ministry of Industry, Commerce and Supplies','Ministry of Energy, Water Resources and Irrigation','Ministry of Law, Justice and Parliamentary Affairs','Ministry of Agriculture, Forests and Environment','Ministry of Home Affairs','Ministry of Foreign Affairs','Ministry of Infrastructure Development','Ministry of Land, Cooperatives, Federal Affairs and General Administration','Ministry of Women, Children, Gender and Sexual Minorities, and Social Security','Ministry of Youth, Labor and Employment','Ministry of Defence','Ministry of Science, Technology and Innovation','Ministry of Education and Sports','Ministry of Information and Communication','Ministry of Culture, Tourism and Civil Aviation','Ministry of Health and Food Security','Provincial government','Local government (palika or ward)','Not sure'];
+const TO=['All of government','Prime Minister','Minister','Member of Parliament','Provincial assembly member','Chief Minister','Mayor or palika chair','Ward chair'];
+const CAT=['Education','Health','Roads and transport','Corruption and transparency','Agriculture','Jobs and migration','Tourism','Technology','Environment and waste','Energy','Law and justice','Social security','Other'];
+const PROV=['Koshi','Madhesh','Bagmati','Gandaki','Lumbini','Karnali','Sudurpashchim'];
+const STATUS=['New','Seen by office','Under review','Acted on'];
+const SOC={fb:'Facebook',x:'X',li:'LinkedIn',tt:'TikTok'};
+const AVC=['#003893','#dc143c','#8a5a00','#0b6e4f','#6b2fa3','#b4361e'];
+const SITE='https://publicsuggestions.org/';
+const H=36e5,T0=Date.now();
+const short=m=>m.replace(/^Ministry of /,'').replace('Office of the Prime Minister and Council of Ministers','PM’s Office');
+
+const seed=()=>[
+ ['Online token system for passport and licence offices','Queues at the passport and transport offices waste whole working days. Let us book a time slot online or by SMS, and show live queue numbers on a screen.',6,1,'Corruption and transparency','Bagmati',412,30,['Anjali Shrestha','Software engineer','Lalitpur-3, Lalitpur','9841000012','anjali.s@example.com',['li','fb']],'Seen by office'],
+ ['Publish every ward’s budget and spending each month','A notice board and a PDF on the palika website: what came in, what was spent, and which contractor got paid. Then citizens can check.',9,7,'Corruption and transparency','Gandaki',389,9,['Ram Bahadur Thapa','Retired teacher','Pokhara-8, Kaski','9856000231','rbthapa@example.com',['fb']],'New'],
+ ['Cold storage near Karnali apple and potato farms','Farmers sell at throwaway prices at harvest because there is nowhere to store produce. Two cold stores in Jumla and Kalikot would change incomes.',5,3,'Agriculture','Karnali',276,52,['Dil Kumari Rokaya','Farmer and cooperative member','Chandannath-4, Jumla','9848000877','dkrokaya@example.com',['fb','tt']],'Under review'],
+ ['Fix Mugling–Narayangadh potholes before the monsoon','Every year the same stretch breaks and buses are stuck for hours. Do the drainage work in Chaitra, not in Shrawan.',8,3,'Roads and transport','Bagmati',241,14,['Bikash Adhikari','Bus operator','Bharatpur-10, Chitwan','9845000114','bikash.a@example.com',['fb','x']],'New'],
+ ['A fixed price list for medicines in every pharmacy','The same tablet costs different amounts in different shops. Require a printed price list and a hotline to report overcharging.',17,2,'Health','Madhesh',198,20,['Dr Sunita Yadav','Doctor','Janakpur-4, Dhanusha','9844000560','sunita.y@example.com',['li','x']],'Acted on','Sample. The news report an office or moderator attaches appears here.'],
+ ['Start-up loans for workers returning from abroad','Workers come back from the Gulf and Malaysia with skills and savings but no guidance. Offer low-interest loans with training at the ward office.',11,1,'Jobs and migration','Lumbini',187,70,['Hari Prasad Chaudhary','Returnee and mechanic','Tulsipur-5, Dang','9857000342','hari.c@example.com',['fb','tt']],'Seen by office'],
+ ['Fast internet in every community school','Many government schools still have no working internet. Use the telecom service fund to connect them, starting with remote districts.',13,2,'Technology','Sudurpashchim',164,40,['Kabita Bhatt','Student','Dhangadhi-2, Kailali','9858000918','kabita.b@example.com',['x','tt']],'New'],
+ ['Door-to-door waste separation in Kathmandu','Give each home two bins and collect kitchen waste separately for compost. Fine those who dump rubbish in rivers.',19,6,'Environment and waste','Bagmati',151,5,['Prakash Maharjan','Shop owner','Kathmandu-16, Kathmandu','9851000445','prakash.m@example.com',['fb']],'New'],
+ ['Let rooftop solar homes sell power to the grid','Allow households to sell spare solar power to the electricity authority at a fair rate. It eases load-shedding in the dry season.',3,2,'Energy','Koshi',102,26,['Nima Sherpa','Electrical engineer','Itahari-6, Sunsari','9842000673','nima.s@example.com',['li']],'Under review'],
+ ['Register a homestay in one day, at one window','Owners in villages visit four offices to register. Make one form at the palika, approved within a day.',16,1,'Tourism','Gandaki',88,3,['Maya Gurung','Homestay owner','Ghandruk, Kaski','9846000120','maya.g@example.com',['fb','tt']],'New'],
+ ['Streetlights on the Dhangadhi–Attariya highway stretch','Night accidents keep happening on the unlit stretch. Solar streetlights every 50 metres would save lives.',8,7,'Roads and transport','Sudurpashchim',143,200,['Gopal Joshi','Truck driver','Godawari-3, Kailali','9848000312','gopal.j@example.com',['fb']],'Acted on','Sample. The news report an office or moderator attaches appears here.']
+].map(([t,b,mi,to,c,pr,v,hrs,a,st,ev],i)=>({id:'s'+i,t,b,min:MIN[mi],to:TO[to],cat:c,prov:pr,votes:v,voters:[],ts:T0-hrs*H,a:{name:a[0],occ:a[1],place:a[2],ph:a[3],e:a[4],s:Object.fromEntries(a[5].map(k=>[k,1]))},st,ev:ev||'',fc:i===0||i===4?'Fact-checked':'',rep:[],sample:true}));
+
+/* ---------- state ---------- */
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.ideas))S={ideas:seed(),users:{},me:null,view:'citizen',visits:0,supporter:false,welcomed:false,pledges:[],apps:[],adv:[]};
+S.visits=(S.visits||0)+1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
+const F={tab:'trending',q:'',min:'',to:'',prov:'',cat:''};
+let sessVoted=false,shareShown=false;
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-IN');
+const opts=(a,first)=>(first?`<option value="">${esc(first)}</option>`:'')+a.map(x=>`<option>${esc(x)}</option>`).join('');
+const me=()=>S.me?S.users[S.me]:null;
+const complete=u=>!!(u&&u.name&&u.email&&u.occ&&u.prov&&u.dist&&u.pal&&u.ward&&Object.values(u.s||{}).some(Boolean));
+const ago=ts=>{const m=(Date.now()-ts)/6e4;return m<60?Math.max(1,m|0)+' min ago':m<1440?(m/60|0)+' h ago':(m/1440|0)+' d ago'};
+const mask=p=>p?p.slice(0,2)+'••••••'+p.slice(-2):'';
+const maskE=e=>e?e[0]+'•••@'+e.split('@')[1]:'';
+const ini=n=>String(n||'?').replace(/^Dr\s+/,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const hash=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0);
+const nextGoal=v=>[50,100,250,500,1000,2500,5000,10000].find(g=>g>v)||v+1000;
+const author=i=>{if(i.a)return{...i.a,sample:true};const u=S.users[i.by]||{};return{name:u.name,occ:u.occ,place:`${u.pal}-${u.ward}, ${u.dist}`,ph:u.phone,e:u.email,s:u.s||{}}};
+const score=i=>i.votes/Math.pow((Date.now()-i.ts)/H+2,1.5);
+const byId=id=>S.ideas.find(x=>x.id===id);
+
+/* ---------- selects ---------- */
+$('fMin').innerHTML=opts(MIN,'All ministries and offices');
+$('fTo').innerHTML=opts(TO,'Addressed to anyone');
+$('fProv').innerHTML=opts(PROV,'All provinces');
+$('fCat').innerHTML=opts(CAT,'All categories');
+$('iMin').innerHTML=opts(MIN);$('iTo').innerHTML=opts(TO);$('iCat').innerHTML=opts(CAT);$('iProv').innerHTML=opts(PROV);
+$('pProv').innerHTML=opts(PROV,'Choose');
+$('role').value=S.view;
+
+/* ---------- render ---------- */
+function renderWho(){
+  const u=me();
+  $('who').innerHTML=u?`<span class="me">${esc(u.name||mask(u.phone))}</span>${complete(u)?'':'<button id="wProf">Finish profile</button>'}<button id="wOut">Log out</button>`:`<button class="b-blue" id="wIn">Log in</button>`;
+}
+function renderStats(){
+  const v=S.ideas.reduce((a,i)=>a+i.votes,0),acted=S.ideas.filter(i=>i.st==='Acted on').length;
+  $('stV').textContent=fmt(48210+S.visits);$('stI').textContent=fmt(S.ideas.length);$('stU').textContent=fmt(v);$('stA').textContent=fmt(acted);
+  $('nActed').textContent=acted;
+}
+function bars(el,obj,n){const t=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n),mx=t[0]?.[1]||1;el.innerHTML=t.map(([k,v])=>`<div class="br"><span>${esc(k)}</span><b>${fmt(v)}</b><i><s style="width:${v/mx*100}%"></s></i></div>`).join('')}
+function renderSide(){
+  const m={},t={};S.ideas.forEach(i=>{m[short(i.min)]=(m[short(i.min)]||0)+i.votes;t[i.to]=(t[i.to]||0)+1});
+  bars($('byMin'),m,6);bars($('byTo'),t,6);
+}
+function voteBtn(i,big){
+  const u=me(),on=u&&i.voters.includes(u.phone),own=u&&i.by===u.phone;
+  return `<button class="up${big?' b-gold':''}" data-vote="${i.id}" aria-pressed="${!!on}" ${own?'disabled title="You can’t upvote your own idea"':''} aria-label="${on?'Remove upvote':'Upvote'}: ${esc(i.t)}, ${i.votes} upvotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z" fill="currentColor"/></svg><b>${fmt(i.votes)}</b></button>`;
+}
+function renderTop(){
+  const i=[...S.ideas].sort((a,b)=>score(b)-score(a))[0];if(!i)return;
+  const g=nextGoal(i.votes),u=me(),on=u&&i.voters.includes(u.phone);
+  $('topCard').innerHTML=`<div class="k"><span>Top idea right now</span><span>${esc(i.prov)}</span></div><h3>${esc(i.t)}</h3><p>${esc(i.b)}</p>
+  <div class="meter" aria-hidden="true"><i style="width:${i.votes/g*100}%"></i></div><p class="sm" style="margin-top:6px">${fmt(i.votes)} upvotes. ${fmt(g-i.votes)} more to reach ${fmt(g)}.</p>
+  <div class="row"><button class="${on?'':'b-gold'}" data-vote="${i.id}" aria-pressed="${!!on}">${on?'Upvoted':'Upvote this idea'}</button><button data-share="${i.id}">Share</button><a href="#idea-${i.id}" data-jump="${i.id}" style="font-weight:600">Read in full</a></div>`;
+}
+function list(){
+  const q=F.q.toLowerCase().trim();
+  let r=S.ideas.filter(i=>(!F.min||i.min===F.min)&&(!F.to||i.to===F.to)&&(!F.prov||i.prov===F.prov)&&(!F.cat||i.cat===F.cat)&&(F.tab!=='acted'||i.st==='Acted on')&&(!q||(i.t+' '+i.b+' '+author(i).name).toLowerCase().includes(q)));
+  r.sort(F.tab==='new'?(a,b)=>b.ts-a.ts:F.tab==='top'?(a,b)=>b.votes-a.votes:(a,b)=>score(b)-score(a));
+  return r;
+}
+function renderFeed(){
+  const r=list(),role=S.view,u=me();
+  $('cnt').textContent=`${r.length} ${r.length===1?'idea':'ideas'} shown. Sample ideas and people are invented for this demo.`;
+  $('feed').innerHTML=r.length?r.map(i=>{
+    const a=author(i),rep=u&&i.rep.includes(u.phone),g=nextGoal(i.votes);
+    const soc=Object.entries(a.s||{}).filter(([,v])=>v).map(([k,v])=>a.sample?`<span>${SOC[k]}</span>`:`<a href="${esc(v)}" target="_blank" rel="noopener nofollow">${SOC[k]}</a>`).join('');
+    const priv=role==='citizen'?`${esc(mask(a.ph))}, ${esc(maskE(a.e))}`:`${esc(a.ph)}, ${esc(a.e)}`;
+    const stc={'Seen by office':'st-s','Under review':'st-r','Acted on':'st-a'}[i.st]||'';
+    const ctl=role==='moderator'?`<select data-fc="${i.id}" aria-label="Fact-check label"><option value="">No fact-check label</option><option ${i.fc==='Fact-checked'?'selected':''}>Fact-checked</option><option ${i.fc==='Needs context'?'selected':''}>Needs context</option></select><input data-evi="${i.id}" placeholder="News link (https://…)" value="${esc(i.evUrl||'')}" aria-label="News link"><button data-evs="${i.id}">Save link</button>`
+      :role==='official'?`<select data-st="${i.id}" aria-label="Office status">${STATUS.map(s=>`<option ${s===i.st?'selected':''}>${s}</option>`).join('')}</select>`:'';
+    return `<li class="it" id="idea-${i.id}">
+      <div class="vt">${voteBtn(i)}<small>${fmt(g-i.votes)} to ${fmt(g)}</small></div>
+      <div>
+        <div class="tg"><span class="to">To: ${esc(i.to)}</span><span>${esc(short(i.min))}</span><span>${esc(i.cat)}</span><span>${esc(i.prov)}</span>${i.st!=='New'?`<span class="st ${stc}">${esc(i.st)}</span>`:''}${i.fc?`<span class="fc ${i.fc==='Needs context'?'nc':''}">${esc(i.fc)}</span>`:''}</div>
+        <h3><a href="#idea-${i.id}">${esc(i.t)}</a></h3>
+        <p class="tx">${esc(i.b)}</p>
+        ${i.st==='Acted on'?`<div class="ev">${i.evUrl?`Proof: <a href="${esc(i.evUrl)}" target="_blank" rel="noopener">news report</a>`:esc(i.ev||'An office marked this as acted on. A moderator will attach the news report.')}</div>`:''}
+        <div class="by"><div class="pn"><span class="av" style="background:${AVC[hash(a.name)%AVC.length]}" aria-hidden="true">${esc(ini(a.name))}</span><div><strong>${esc(a.name)}</strong><span class="ok">Verified phone</span></div></div><span>${esc(a.occ)}</span><span>${esc(a.place)}</span><span class="soc">${soc}</span><span title="${role==='citizen'?'Visible to offices and moderators only':''}">${priv}</span></div>
+        <div class="ac"><button data-share="${i.id}">Share</button><button data-rep="${i.id}" ${rep?'disabled':''}>${rep?'Reported':'Report'}</button>${ctl}<time datetime="${new Date(i.ts).toISOString()}">${ago(i.ts)}</time></div>
+      </div></li>`}).join(''):`<li class="empty">No ideas match these filters yet. <button data-post class="b-red" style="margin-inline-start:8px">Be the first to share one</button></li>`;
+}
+function renderMarquee(){
+  const top=[...S.ideas].sort((a,b)=>score(b)-score(a)).slice(0,6);
+  const sl=['<span class="sl" lang="ne">हरेक सुझावको महत्त्व छ</span>','<span>Every suggestion matters</span>','<span class="sl" lang="ne">हरेक प्रतिक्रियाको महत्त्व छ</span>','<span>Every feedback matters</span>'];
+  const items=top.flatMap((i,k)=>[`<a href="#idea-${i.id}" data-jump="${i.id}"><b>▲ ${fmt(i.votes)}</b>${esc(i.t)}</a>`,sl[k%4]]).join('');
+  $('mq').innerHTML=items+items;
+}
+const useB=[['Servers and hosting',30],['SMS phone verification',25],['Moderation and fact-checking',25],['Legal and audit',10],['Outreach in districts',10]];
+$('useBars').innerHTML=useB.map(([k,v])=>`<div class="br"><span>${k}</span><b>${v}%</b><i><s style="width:${v/30*100}%"></s></i></div>`).join('');
+function render(){renderWho();renderStats();renderSide();renderTop();renderFeed()}
+
+/* ---------- dialogs ---------- */
+const openD=id=>{const d=$(id);d.querySelectorAll('.err').forEach(e=>e.textContent='');if(!d.open)d.showModal()};
+const closeD=id=>{const d=$(id);if(d.open)d.close()};
+const done=(t,m)=>{$('dnT').textContent=t;$('dnMsg').textContent=m;openD('dDone')};
+function toast(html,btns=[],ms=9000){
+  const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div>${html}</div><div class="tb">${btns.map((b,k)=>`<button data-k="${k}" class="${b.cls||''}">${esc(b.t)}</button>`).join('')}<button data-k="x">Dismiss</button></div>`;
+  el.addEventListener('click',e=>{const k=e.target.dataset.k;if(k===undefined)return;if(k!=='x')btns[k].fn();el.remove()});
+  $('toasts').append(el);setTimeout(()=>el.remove(),ms);
+}
+
+/* login & profile */
+let pend=null,next=null;
+function needLogin(after){next=after;pend=null;$('sPhone').hidden=false;$('sOtp').hidden=true;$('lGo').textContent='Send code';$('otp').value='';openD('dLogin');$('phone').focus()}
+function needProfile(after){next=after;const u=me(),s=u.s||{};
+  [['pName','name'],['pOcc','occ'],['pEmail','email'],['pProv','prov'],['pDist','dist'],['pPal','pal'],['pWard','ward']].forEach(([id,k])=>$(id).value=u[k]||'');
+  $('sFb').value=s.fb||'';$('sX').value=s.x||'';$('sLi').value=s.li||'';$('sTt').value=s.tt||'';openD('dProfile')}
+const runNext=()=>{const n=next;next=null;if(n)n()};
+$('fLogin').addEventListener('submit',e=>{e.preventDefault();
+  const p=$('phone').value.trim();
+  if(!pend){if(!/^9[78]\d{8}$/.test(p)){$('lErr').textContent='Enter a 10-digit Nepali mobile number starting with 97 or 98.';return}
+    pend=String(100000+Math.floor(Math.random()*9e5));$('lErr').textContent='';
+    $('otpDemo').textContent=`Demo: on the live site this code arrives by SMS. Your code is ${pend}.`;
+    $('sPhone').hidden=true;$('sOtp').hidden=false;$('lGo').textContent='Verify and log in';$('otp').focus();return}
+  if($('otp').value.trim()!==pend){$('lErr').textContent='That code doesn’t match. Check the 6 digits and try again.';return}
+  S.users[p]=S.users[p]||{phone:p,s:{}};S.me=p;save();closeD('dLogin');render();runNext();
+});
+$('fProfile').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim(),s={fb:v('sFb'),x:v('sX'),li:v('sLi'),tt:v('sTt')};
+  const bad=Object.values(s).filter(Boolean).find(x=>!/^https:\/\/[^\s/]+\.[^\s]+/.test(x));
+  let er='';
+  if(v('pName').split(/\s+/).length<2)er='Enter your full name, first and last.';
+  else if(!v('pOcc'))er='Add your occupation.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('pEmail')))er='Enter a valid email address.';
+  else if(!v('pProv')||!v('pDist')||!v('pPal')||!/^\d{1,2}$/.test(v('pWard')))er='Fill in province, district, municipality and ward number.';
+  else if(!Object.values(s).some(Boolean))er='Add at least one social media link.';
+  else if(bad)er='Social links must be full addresses starting with https://';
+  if(er){$('pErr').textContent=er;return}
+  Object.assign(me(),{name:v('pName'),occ:v('pOcc'),email:v('pEmail'),prov:v('pProv'),dist:v('pDist'),pal:v('pPal'),ward:v('pWard'),s});
+  save();closeD('dProfile');render();runNext();
+});
+
+/* post flow with ad gate */
+function startPost(){
+  if(!me())return needLogin(startPost);
+  if(!complete(me()))return needProfile(startPost);
+  if(S.supporter)return openIdea();
+  adGate();
+}
+let adT=null;
+function adGate(){
+  openD('dAd');const v=$('adVid');try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}
+  let n=10;const go=$('adGo'),ring=$('cdRing');go.disabled=true;go.textContent='Wait 10s';$('cdNum').textContent=n;ring.style.strokeDashoffset=0;
+  clearInterval(adT);adT=setInterval(()=>{n--;$('cdNum').textContent=Math.max(n,0);ring.style.strokeDashoffset=119.4*(10-n)/10;go.textContent=n>0?`Wait ${n}s`:'Continue to your idea';
+    if(n<=0){clearInterval(adT);go.disabled=false;go.focus()}},1000);
+}
+$('dAd').addEventListener('close',()=>{clearInterval(adT);try{$('adVid').pause()}catch(e){}});
+$('adGo').addEventListener('click',()=>{closeD('dAd');openIdea()});
+function openIdea(){$('iProv').value=me().prov||PROV[0];openD('dIdea');$('iTitle').focus()}
+$('fIdea').addEventListener('submit',e=>{e.preventDefault();
+  const t=$('iTitle').value.trim(),b=$('iBody').value.trim();
+  if(t.length<10){$('iErr').textContent='Write a title of at least 10 characters.';return}
+  if(b.length<30){$('iErr').textContent='Explain the problem and your fix in at least 30 characters.';return}
+  const dup=S.ideas.find(i=>i.t.toLowerCase()===t.toLowerCase());if(dup){$('iErr').textContent='An idea with this title already exists. Upvote it instead.';return}
+  const i={id:'u'+Date.now().toString(36),t,b,min:$('iMin').value,to:$('iTo').value,cat:$('iCat').value,prov:$('iProv').value,votes:0,voters:[],ts:Date.now(),by:S.me,st:'New',ev:'',fc:'',rep:[]};
+  S.ideas.unshift(i);save();$('fIdea').reset();closeD('dIdea');setTab('new');render();renderMarquee();
+  openShare(i.id,'Published. Ideas shared in the first hour gather upvotes fastest. Send it to friends and family in your ward.');
+});
+
+/* voting */
+function vote(id){
+  const act=()=>{const i=byId(id),p=S.me;if(!i||i.by===p)return;
+    const k=i.voters.indexOf(p),added=k<0;if(added){i.voters.push(p);i.votes++}else{i.voters.splice(k,1);i.votes--}
+    save();render();
+    const b=document.querySelector(`#idea-${id} .up`);if(b){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+    if(added&&!shareShown){shareShown=true;sessVoted=true;openShare(id,`Thank you for upvoting. ${fmt(nextGoal(i.votes)-i.votes)} more upvotes take it to ${fmt(nextGoal(i.votes))}. Sharing is the fastest way there.`)}
+    else if(added){sessVoted=true;toast(`Upvoted. <b>${esc(i.t)}</b> now has ${fmt(i.votes)} upvotes.`,[{t:'Share',cls:'b-gold',fn:()=>openShare(id)}],5000)}
+  };
+  me()?act():needLogin(act);
+}
+
+/* share */
+function openShare(id,msg){
+  const i=byId(id);if(!i)return;const url=SITE+'#idea-'+i.id,txt=`${i.t} (upvote on PublicSuggestions.org)`;
+  $('shMsg').textContent=msg||`Share “${i.t}” so more citizens can upvote it.`;
+  $('shBtns').innerHTML=`<a class="fbk" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><a class="wa" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">X</a><button type="button" id="cpy">Copy link</button>`;
+  $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('cpy').textContent='Link copied'}catch(e){$('cpy').textContent=url}};
+  openD('dShare');
+}
+
+/* volunteer, advertise, donate */
+function form(id,fields,check,onOk){$(id).addEventListener('submit',e=>{e.preventDefault();const v={};fields.forEach(f=>v[f]=$(f).value.trim());const er=check(v);const err=$(id).querySelector('.err');if(er){err.textContent=er;return}onOk(v);$(id).reset()})}
+const okMail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+form('fVol',['vRole','vName','vPhone','vEmail','vDist','vWhy'],v=>v.vName.split(/\s+/).length<2?'Enter your full name.':!/^9[78]\d{8}$/.test(v.vPhone)?'Enter a 10-digit Nepali mobile number.':!okMail(v.vEmail)?'Enter a valid email.':!v.vDist?'Add your district.':v.vWhy.length<20?'Tell us a little more, at least 20 characters.':'',
+  v=>{S.apps.push({...v,ts:Date.now()});save();closeD('dVol');done('Application saved','Thank you for stepping up. On the live site, a coordinator reviews applications and calls you within a week.')});
+form('fAdv',['aPkg','aCo','aName','aEmail','aPhone','aMsg'],v=>!v.aCo?'Add your company name.':!v.aName?'Add your name.':!okMail(v.aEmail)?'Enter a valid work email.':'',
+  v=>{S.adv.push({...v,ts:Date.now()});save();closeD('dAdv');done('Enquiry saved','On the live site, our partnerships team replies by email within two working days with audience numbers and dates.')});
+
+const DT={personal:[100,500,1000,5000],company:[25000,100000,250000,500000]};
+let dType='personal',dFreq='once',dAmt=500;
+function renderChips(){$('chips').innerHTML=DT[dType].map(a=>`<button type="button" data-amt="${a}" aria-pressed="${a===dAmt}">NPR ${fmt(a)}</button>`).join('');
+  $('dCoWrap').style.display=dType==='company'?'':'none';
+  const a=Number($('dAmt').value.replace(/\D/g,''))||dAmt;$('donBtn').textContent=`Donate NPR ${fmt(a)}${dFreq==='monthly'?' a month':''}`;
+  $('perk').textContent=dType==='company'?'Company supporters are thanked on our Supporters page and get a quarterly report of top ideas.':'Supporters skip the 10-second partner ad before posting.'}
+$('fDon').addEventListener('click',e=>{
+  const t=e.target.closest('[data-dt]'),f=e.target.closest('[data-fq]'),a=e.target.closest('[data-amt]');
+  if(t){dType=t.dataset.dt;dAmt=DT[dType][1];document.querySelectorAll('[data-dt]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('dAmt').value='';renderChips()}
+  if(f){dFreq=f.dataset.fq;document.querySelectorAll('[data-fq]').forEach(b=>b.setAttribute('aria-pressed',b===f));renderChips()}
+  if(a){dAmt=+a.dataset.amt;$('dAmt').value='';renderChips()}
+});
+$('dAmt').addEventListener('input',renderChips);
+$('fDon').addEventListener('submit',e=>{e.preventDefault();
+  const amt=Number($('dAmt').value.replace(/\D/g,''))||dAmt,nm=$('dName').value.trim(),em=$('dEmail').value.trim(),co=$('dCo').value.trim(),pm=document.querySelector('[name=pm]:checked').value;
+  const er=amt<10?'Enter an amount of at least NPR 10.':!nm?'Add your name for the receipt.':!okMail(em)?'Enter a valid email for the receipt.':dType==='company'&&!co?'Add your company name.':'';
+  if(er){$('donErr').textContent=er;return}$('donErr').textContent='';
+  S.pledges.push({amt,freq:dFreq,type:dType,nm,co,em,pm,ts:Date.now()});S.supporter=true;save();
+  done(`Thank you, ${nm.split(' ')[0]}`,`Your pledge of NPR ${fmt(amt)}${dFreq==='monthly'?' a month':''} by ${pm} is saved on this device. On the live site you'd now be taken to ${pm} to pay securely. As a supporter, you skip partner ads before posting.`);
+});
+renderChips();
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){const d=c.closest('dialog');if(d)d.close()}
+  const p=e.target.closest('[data-post]');if(p){e.preventDefault();startPost();return}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();$(g.dataset.go).scrollIntoView();$('nav').classList.remove('open')}
+  const v=e.target.closest('[data-vote]');if(v){vote(v.dataset.vote);return}
+  const s=e.target.closest('[data-share]');if(s){openShare(s.dataset.share);return}
+  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();jump(j.dataset.jump);return}
+  const r=e.target.closest('[data-rep]');if(r){const id=r.dataset.rep,act=()=>{const i=byId(id);if(!i.rep.includes(S.me))i.rep.push(S.me);save();renderFeed();toast('Reported. A moderator will review this idea.')};me()?act():needLogin(act);return}
+  const vo=e.target.closest('[data-vol]');if(vo){$('vRole').value=vo.dataset.vol;openD('dVol');return}
+  const ad=e.target.closest('[data-adv]');if(ad){$('aPkg').value=ad.dataset.adv;openD('dAdv');return}
+  const es=e.target.closest('[data-evs]');if(es){const i=byId(es.dataset.evs),u=document.querySelector(`[data-evi="${es.dataset.evs}"]`).value.trim();if(u&&!/^https:\/\//.test(u)){toast('News links must start with https://');return}i.evUrl=u;save();renderFeed();toast(u?'News link saved.':'News link removed.');return}
+  if(e.target.id==='wIn')needLogin(()=>{if(!complete(me()))needProfile()});
+  if(e.target.id==='wOut'){S.me=null;save();render()}
+  if(e.target.id==='wProf')needProfile();
+});
+document.addEventListener('change',e=>{
+  const st=e.target.closest('[data-st]');if(st){byId(st.dataset.st).st=st.value;save();render();toast(`Status set to ${esc(st.value)}.`)}
+  const fc=e.target.closest('[data-fc]');if(fc){byId(fc.dataset.fc).fc=fc.value;save();renderFeed()}
+});
+$('role').addEventListener('change',e=>{S.view=e.target.value;save();renderFeed();toast(S.view==='citizen'?'Citizen view: contact details are masked.':S.view==='moderator'?'Moderator view: add fact-check labels and news links.':'Official view: see contact details and set each idea’s status.',[],5000)});
+$('menuBtn').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)});
+$('nav').addEventListener('click',e=>{if(e.target.tagName==='A')$('nav').classList.remove('open')});
+function setTab(t){F.tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.tab);renderFeed()}));
+[['fQ','q'],['fMin','min'],['fTo','to'],['fProv','prov'],['fCat','cat']].forEach(([id,k])=>$(id).addEventListener('input',e=>{F[k]=e.target.value;renderFeed()}));
+function jump(id){
+  if(!list().some(i=>i.id===id)){F.q='';F.min=F.to=F.prov=F.cat='';['fQ','fMin','fTo','fProv','fCat'].forEach(x=>$(x).value='');setTab('trending');renderFeed()}
+  const el=$('idea-'+id);if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');
+}
+
+/* ---------- loader, welcome, nudges ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){try{$('heroVid').pause();$('cityVid').pause()}catch(e){}}
+let ldDone=false;
+function endLoader(){if(ldDone)return;ldDone=true;$('ld').classList.add('out');setTimeout(()=>{$('ld').remove();afterLoad()},450)}
+$('skip').addEventListener('click',endLoader);
+setTimeout(endLoader,reduce?1400:5000);
+function afterLoad(){
+  const h=location.hash.match(/^#idea-([\w]+)$/);if(h&&byId(h[1])){jump(h[1]);return}
+  if(!S.welcomed){S.welcomed=true;save();setTimeout(()=>openD('dWelcome'),300)}
+  setTimeout(()=>{if(sessVoted||document.querySelector('dialog[open]'))return;
+    const i=[...S.ideas].sort((a,b)=>score(b)-score(a))[0],g=nextGoal(i.votes);
+    toast(`<b>${esc(i.t)}</b> needs ${fmt(g-i.votes)} more upvotes to reach ${fmt(g)}. Does it have yours?`,[{t:'Upvote',cls:'b-gold',fn:()=>vote(i.id)},{t:'Read it',fn:()=>jump(i.id)}],14000)},25000);
+}
+let donNudged=false;
+addEventListener('scroll',()=>{if(donNudged||S.supporter)return;const y=scrollY/(document.body.scrollHeight-innerHeight);
+  if(y>.55){donNudged=true;toast('This site runs on citizens, not parties. Even NPR 100 helps keep it independent.',[{t:'Donate',cls:'b-gold',fn:()=>$('donate').scrollIntoView()}],12000)}},{passive:true});
+addEventListener('hashchange',()=>{const h=location.hash.match(/^#idea-([\w]+)$/);if(h&&byId(h[1]))jump(h[1])});
+
+/* ---------- PWA ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').style.display='inline-block'});
+$('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();deferred=null;$('install').style.display='none'});
+if('serviceWorker' in navigator&&/^(https:|http:\/\/localhost)/.test(location.href)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ---------- export ---------- */
+addEventListener('claude:export',e=>e.detail.setRows('#feed',list().map(i=>{const a=author(i);return{Upvotes:i.votes,Title:i.t,Details:i.b,'Addressed to':i.to,Ministry:i.min,Category:i.cat,Province:i.prov,Status:i.st,'Fact-check':i.fc,Author:a.name,Place:a.place,Posted:new Date(i.ts).toLocaleString()}})));
+
+render();renderMarquee();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
