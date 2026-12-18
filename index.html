@@ -414,6 +414,7 @@ nav.mn a:hover{background:var(--panel)}
 .dbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dbox label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
 .dbox .perk{font-size:14px;color:var(--mute)}
+.dbox .err{color:var(--redt);font-weight:600}
 @media(max-width:900px){.don .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.dbox .row2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -430,12 +431,13 @@ nav.mn a:hover{background:var(--panel)}
       <div class="seg" role="group" aria-label="Frequency"><button type="button" data-fq="once" aria-pressed="true">One time</button><button type="button" data-fq="monthly" aria-pressed="false">Monthly</button></div>
       <div class="chips" id="chips"></div>
       <label class="f">Other amount (NPR)<input id="dAmt" inputmode="numeric" placeholder="Any amount"></label>
-      <div class="row2"><label class="f">Your name<input id="dName" autocomplete="name"></label><label class="f" id="dCoWrap" style="display:none">Company name<input id="dCo" autocomplete="organization"></label><label class="f">Email for receipt<input id="dEmail" type="email" autocomplete="email"></label></div>
+      <div class="row2"><label class="f">Your name<input id="dName" autocomplete="name"></label><label class="f" id="dCoWrap" style="display:none">Company name<input id="dCo" autocomplete="organization"></label><label class="f">Email for receipt<input id="dEmail" type="email" autocomplete="email"></label><label class="f"><span id="dPanL">Your PAN, optional for a tax receipt</span><input id="dPan" inputmode="numeric" maxlength="9" placeholder="9 digits"></label></div>
       <div class="pay" role="radiogroup" aria-label="Payment method">
         <label><input type="radio" name="pm" value="eSewa" checked>eSewa</label><label><input type="radio" name="pm" value="Khalti">Khalti</label><label><input type="radio" name="pm" value="Fonepay QR">Fonepay QR</label><label><input type="radio" name="pm" value="Bank transfer">Bank transfer</label><label><input type="radio" name="pm" value="Card">Card</label>
       </div>
       <button class="b-red" id="donBtn" style="min-height:54px;font-size:18px">Donate</button>
       <p class="perk" id="perk">Supporters skip the 10-second partner ad before posting.</p>
+      <p class="perk" id="ourPan"></p>
       <p class="err" id="donErr" role="alert"></p>
     </form>
   </div>
@@ -892,7 +894,10 @@ let dType='personal',dFreq='once',dAmt=500;
 function renderChips(){$('chips').innerHTML=DT[dType].map(a=>`<button type="button" data-amt="${a}" aria-pressed="${a===dAmt}">NPR ${fmt(a)}</button>`).join('');
   $('dCoWrap').style.display=dType==='company'?'':'none';
   const a=Number($('dAmt').value.replace(/\D/g,''))||dAmt;$('donBtn').textContent=`Donate NPR ${fmt(a)}${dFreq==='monthly'?' a month':''}`;
-  $('perk').textContent=dType==='company'?'Company supporters are thanked on our Supporters page and get a quarterly report of top ideas.':'Supporters skip the 10-second partner ad before posting.'}
+  $('perk').textContent=dType==='company'?'Company supporters are thanked on our Supporters page and get a quarterly report of top ideas.':'Supporters skip the 10-second partner ad before posting.';
+  $('dPanL').textContent=dType==='company'?'Company PAN / VAT no.':'Your PAN, optional for a tax receipt'}
+const ORG_PAN='';/* PublicSuggestions.org's own 9-digit PAN / VAT number, once registered with the Inland Revenue Department */
+$('ourPan').textContent=`Receipts are issued by PublicSuggestions.org, PAN / VAT no. ${ORG_PAN||'(added after registration)'}.`;
 $('fDon').addEventListener('click',e=>{
   const t=e.target.closest('[data-dt]'),f=e.target.closest('[data-fq]'),a=e.target.closest('[data-amt]');
   if(t){dType=t.dataset.dt;dAmt=DT[dType][1];document.querySelectorAll('[data-dt]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('dAmt').value='';renderChips()}
@@ -902,10 +907,11 @@ $('fDon').addEventListener('click',e=>{
 $('dAmt').addEventListener('input',renderChips);
 $('fDon').addEventListener('submit',e=>{e.preventDefault();
   const amt=Number($('dAmt').value.replace(/\D/g,''))||dAmt,nm=$('dName').value.trim(),em=$('dEmail').value.trim(),co=$('dCo').value.trim(),pm=document.querySelector('[name=pm]:checked').value;
-  const er=amt<10?'Enter an amount of at least NPR 10.':!nm?'Add your name for the receipt.':!okMail(em)?'Enter a valid email for the receipt.':dType==='company'&&!co?'Add your company name.':'';
+  const pan=$('dPan').value.replace(/\s/g,'');
+  const er=amt<10?'Enter an amount of at least NPR 10.':!nm?'Add your name for the receipt.':!okMail(em)?'Enter a valid email for the receipt.':dType==='company'&&!co?'Add your company name.':dType==='company'&&!/^\d{9}$/.test(pan)?'Enter your company’s 9-digit PAN / VAT number. It goes on your tax receipt.':pan&&!/^\d{9}$/.test(pan)?'A PAN has exactly 9 digits. Check it or leave it blank.':'';
   if(er){$('donErr').textContent=er;return}$('donErr').textContent='';
-  S.pledges.push({amt,freq:dFreq,type:dType,nm,co,em,pm,ts:Date.now()});S.supporter=true;save();
-  done(`Thank you, ${nm.split(' ')[0]}`,`Your pledge of NPR ${fmt(amt)}${dFreq==='monthly'?' a month':''} by ${pm} is saved on this device. On the live site you'd now be taken to ${pm} to pay securely. As a supporter, you skip partner ads before posting.`);
+  S.pledges.push({amt,freq:dFreq,type:dType,nm,co,em,pan,pm,ts:Date.now()});S.supporter=true;save();
+  done(`Thank you, ${nm.split(' ')[0]}`,`Your pledge of NPR ${fmt(amt)}${dFreq==='monthly'?' a month':''} by ${pm} is saved on this device.${pan?` Your receipt will show ${dType==='company'?co+', ':''}PAN / VAT no. ${pan}.`:''} On the live site you'd now be taken to ${pm} to pay securely. As a supporter, you skip partner ads before posting.`);
 });
 renderChips();
 
